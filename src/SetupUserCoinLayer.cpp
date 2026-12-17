@@ -14,7 +14,7 @@ SetupUserCoinLayer* SetupUserCoinLayer::create(EffectGameObject *coin, cocos2d::
 }
 
 bool SetupUserCoinLayer::init(EffectGameObject *coin, cocos2d::CCArray *coinsArray) {
-    if (!SetupTriggerPopup::init(coin, coinsArray, 300.f, 170.f, 1))
+    if (!SetupTriggerPopup::init(coin, coinsArray, 300.f, 170.f, 1, 0.f))
         return false;
 
     auto director = cocos2d::CCDirector::get();
@@ -23,9 +23,9 @@ bool SetupUserCoinLayer::init(EffectGameObject *coin, cocos2d::CCArray *coinsArr
     SetupTriggerPopup::preSetup();
     SetupTriggerPopup::addTitle("Setup User Coin");
     SetupTriggerPopup::addCloseButton("OK");
-    SetupTriggerPopup::addHelpButton("Help", "Target ID will be spawn triggered when collected.", 1.f);
+    SetupTriggerPopup::addHelpButton("Help", "Target Group ID will be spawn triggered when the coin is collected.", 1.f);
 
-    SetupTriggerPopup::createValueControlAdvanced(51, "Target ID:", winSize * .5f, .8f, true, InputValueType::Int, 10, true, .0f, 9999.f, 0, 0, GJInputStyle::GoldLabel, 0, false);
+    IDNameInput::create(this, this, 1, 51, "Target Group ID:", {winSize.width * 0.5f, winSize.height * 0.5f }, 0.8f, 6, 0, 0, false);
 
     SetupTriggerPopup::postSetup();
 

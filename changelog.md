@@ -1,3 +1,5 @@
+# v1.1.0
+- Updated for 2.2091
 # v1.0.3
 - I released an update to the wrong repo omg
 # v1.0.2
